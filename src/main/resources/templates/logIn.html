@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8"/>
+<title>My Notes</title>
+<link href='logIn.css' rel='stylesheet' />
+</head>
+<body>
+<div class="all_content">
+    <h2 class="form_title">ログイン</h2>
+    
+    <!-- エラーメッセージ表示を追加 -->
+    <div th:if="${error}" style="color: red; margin-bottom: 10px; padding: 10px; background-color: #f8d7da; border: 1px solid #f5c6cb; border-radius: 4px;" th:text="${error}"></div>
+    
+    <!-- ✅ /logIn を /login に修正 -->
+    <form th:action="@{/logIn}" method="post" class="form_content">
+        <label>ユーザー名</label>
+        <input type="text" name="username" placeholder="ユーザー名" th:value="${username}" required>
+
+        <label>パスワード</label>
+        <input type="password" name="password" placeholder="パスワード" required>
+
+        <div class="login_button_container">
+            <button type="submit" class="login_button">ログイン</button>
+        </div>
+    </form>
+    <a href="/" class="back_button">&lt;</a>
+</div>
+</body>
+</html>

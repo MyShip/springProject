@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ja">
+<head>
+<meta charset="UTF-8" />
+<title>My_Notes</title>
+<link rel="stylesheet" th:href="@{/memoPage.css}" />
+</head>
+<body>
+<form th:action="@{/MemoRegister}" method="post">
+<div class="all_content">
+<div class="title_content">
+My Notes
+</div>
+
+<div class="user_content">
+<div th:if="${user != null and user.username != null}">
+ユーザー名：<strong th:text="${user.username}"></strong>
+</div>
+</div>
+
+<!-- ユーザーIDを隠し要素として送信 -->
+<input type="hidden" name="id" th:value="${user.id}" />
+
+<!-- 編集時はメモIDも送信 -->
+<input type="hidden" name="memoId" th:value="${memo != null ? memo.id : ''}" />
+
+<!-- 件名 -->
+<input class="text_content" 
+       type="text" 
+       name="title" 
+       placeholder="件名" 
+       th:value="${memo != null ? memo.title : ''}" /><br/>
+
+<!-- 内容 -->
+<textarea class="message_content" 
+          name="content" 
+          placeholder="内容"
+          th:text="${memo != null ? memo.content : ''}"></textarea><br/>
+
+<!-- 登録ボタン（編集時は「更新」、新規時は「登録」） -->
+<div class="register_button_container">
+<button type="submit" class="register_button">
+<span th:if="${memo != null}">更新</span>
+<span th:unless="${memo != null}">登録</span>
+</button>
+</div>
+
+<!-- 編集時はキャンセルボタンも表示 -->
+<div th:if="${memo != null}" class="cancel_button_container">
+<a th:href="@{/userPage}" class="cancel_button">キャンセル</a>
+</div>
+</div>
+</form>
+</body>
+</html>
